@@ -95,7 +95,7 @@ export default function CampusMap({ zones = [], selectedId, target, onSelect }) 
         {zones.filter((z) => z.x != null).map((z) => {
           const [cx, cy] = P(z);
           const active = z.id === selectedId || z.id === target?.id;
-          const fill = z.status === 'PENUH' ? '#DC2626' : '#15803D';
+          const fill = z.dropOffOnly ? '#D97706' : z.status === 'PENUH' ? '#DC2626' : '#15803D';
           const r = (active ? 36 : 28) * s;
           return (
             <g key={z.id} onClick={() => tap(z)} className="cursor-pointer" role="button" tabIndex={0}
@@ -110,7 +110,7 @@ export default function CampusMap({ zones = [], selectedId, target, onSelect }) 
         {/* Label zona dipilih (di atas pin) dan tujuan pengalihan (di bawah pin) */}
         {[from && { z: from, up: true }, target && { z: target, up: false }].filter(Boolean).map(({ z, up }) => {
           const [cx, cy] = P(z);
-          const fill = z.status === 'PENUH' ? '#DC2626' : '#15803D';
+          const fill = z.dropOffOnly ? '#D97706' : z.status === 'PENUH' ? '#DC2626' : '#15803D';
           const label = z.name.length > 30 ? z.name.slice(0, 29) + '…' : z.name;
           const w = 400 * s, h = 52 * s;
           const by = up ? cy - 56 * s - h : cy + 56 * s;

@@ -1,3 +1,4 @@
+import { WISUDA_DROPOFF_ONLY } from '../data/parkingZones';
 import { routesFrom, hasRoadGeo } from './roadGraph';
 
 export const RING_INFO = {
@@ -37,3 +38,11 @@ export function findNearestAvailableZone(selectedZone, allZones = []) {
 }
 
 export const normalizePlate = (p = '') => p.toUpperCase().replace(/\s+/g, ' ').trim();
+
+/** Saat Mode Wisuda aktif, parkiran Auditorium dianggap PENUH (khusus drop-off). */
+export function applyWisudaMode(zones, isWisudaMode) {
+  if (!isWisudaMode) return zones;
+  return zones.map((z) =>
+    WISUDA_DROPOFF_ONLY.includes(z.code) ? { ...z, status: 'PENUH', dropOffOnly: true } : z
+  );
+}

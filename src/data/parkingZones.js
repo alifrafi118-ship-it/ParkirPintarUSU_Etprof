@@ -161,6 +161,9 @@ const RAW = [
 // Isi [latitude, longitude] dari Google Maps (klik kanan titik di Google Maps → salin angka koordinat).
 // Contoh: P01: [3.5652, 98.6551],
 // Selama masih null, tombol "Arahkan ke Lokasi" membuka pencarian Google Maps berdasarkan nama parkiran.
+// Parkiran yang ditutup (khusus drop-off) saat Mode Wisuda aktif.
+export const WISUDA_DROPOFF_ONLY = ['P08'];
+
 export const GMAPS_COORDS = {
   P01: [3.566107, 98.653353],
   P02: [3.565685, 98.656824],

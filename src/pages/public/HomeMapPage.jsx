@@ -6,13 +6,16 @@ import WisudaBanner from '../../components/layout/WisudaBanner';
 import CampusMap from '../../components/map/CampusMap';
 import RerouteCard from '../../components/map/RerouteCard';
 import { useParkingRealtime } from '../../hooks/useParkingRealtime';
-import { findNearestAvailableZone, RING_INFO } from '../../utils/reroutingLogic';
+import { findNearestAvailableZone, applyWisudaMode, RING_INFO } from '../../utils/reroutingLogic';
 
-const Dot = ({ full }) => <span className={`inline-block w-3 h-3 rounded-full ${full ? 'bg-red-600' : 'bg-green-700'}`} />;
-const Legend = () => (
+const Dot = ({ full, dropOff }) => (
+  <span className={`inline-block w-3 h-3 rounded-full ${dropOff ? 'bg-amber-600' : full ? 'bg-red-600' : 'bg-green-700'}`} />
+);
+const Legend = ({ wisuda }) => (
   <div className="flex items-center justify-center gap-5 text-sm font-semibold text-slate-700">
     <span className="flex items-center gap-1.5"><Dot /> TERSEDIA</span>
     <span className="flex items-center gap-1.5"><Dot full /> PENUH</span>
+    {wisuda && <span className="flex items-center gap-1.5"><Dot dropOff /> DROP-OFF</span>}
   </div>
 );
 const ReportButton = () => (
@@ -22,7 +25,8 @@ const ReportButton = () => (
 );
 
 export default function HomeMapPage() {
-  const { zones, isWisudaMode, isDemo } = useParkingRealtime();
+  const { zones: rawZones, isWisudaMode, isDemo } = useParkingRealtime();
+  const zones = useMemo(() => applyWisudaMode(rawZones, isWisudaMode), [rawZones, isWisudaMode]);
   const [selectedId, setSelectedId] = useState(null);
 
   const selected = zones.find((z) => z.id === selectedId);
@@ -61,12 +65,12 @@ export default function HomeMapPage() {
                     <li key={z.id}>
                       <button onClick={() => select(z)}
                         className={`w-full text-left bg-white rounded-lg px-3 py-2 border flex items-center gap-3 ${z.id === selectedId || z.id === target?.id && showReroute ? 'border-green-700 ring-1 ring-green-700' : 'border-slate-200 hover:border-slate-400'}`}>
-                        <Dot full={z.status === 'PENUH'} />
+                        <Dot full={z.status === 'PENUH'} dropOff={z.dropOffOnly} />
                         <span className="flex-1 min-w-0">
                           <span className="block text-sm font-semibold truncate">{z.code} · {z.name}</span>
                           <span className="block text-xs text-slate-500">{z.distance_meters} m • ±{z.walk_minutes} mnt</span>
                         </span>
-                        <span className={`text-xs font-bold ${z.status === 'PENUH' ? 'text-red-600' : 'text-green-700'}`}>{z.status}</span>
+                        <span className={`text-xs font-bold ${z.dropOffOnly ? 'text-amber-700' : z.status === 'PENUH' ? 'text-red-600' : 'text-green-700'}`}>{z.dropOffOnly ? 'DROP-OFF' : z.status}</span>
                       </button>
                     </li>
                   ))}
@@ -74,7 +78,7 @@ export default function HomeMapPage() {
               </section>
             ))}
           </div>
-          <div className="p-4 border-t border-slate-200 space-y-3 bg-white"><Legend /><ReportButton /></div>
+          <div className="p-4 border-t border-slate-200 space-y-3 bg-white"><Legend wisuda={isWisudaMode} /><ReportButton /></div>
         </aside>
 
         {/* Peta */}
@@ -95,7 +99,7 @@ export default function HomeMapPage() {
 
       {/* Bar bawah mobile */}
       <div className="md:hidden shrink-0 bg-white border-t border-slate-200 p-3 space-y-2.5" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
-        <Legend />
+        <Legend wisuda={isWisudaMode} />
         <ReportButton />
       </div>
     </div>

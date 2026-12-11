@@ -39,7 +39,11 @@ export default function RerouteCard({ zone, target, onDismiss, className = '' })
 
       {full && dest && (
         <>
-          <p className="font-bold text-slate-800 leading-snug">Parkir {zone.name} Penuh — Dialihkan ke {dest.name}</p>
+          <p className="font-bold text-slate-800 leading-snug">
+            {zone.dropOffOnly
+              ? `Mode Wisuda: ${zone.name} khusus drop-off — Dialihkan ke ${dest.name}`
+              : `Parkir ${zone.name} Penuh — Dialihkan ke ${dest.name}`}
+          </p>
           <p className="text-sm text-slate-600 mt-1 flex items-center gap-1.5">
             <Footprints size={16} aria-hidden className="shrink-0" />
             {dest.route_meters != null ? `${dest.route_meters} m dari ${zone.code} • ` : ''}
