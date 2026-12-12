@@ -7,7 +7,7 @@ React (Vite + Tailwind) + Supabase. Berjalan langsung dalam **mode demo** tanpa 
 npm install
 npm run dev
 ```
-Buka `/login` → **Demo Petugas** / **Demo Admin** untuk menguji tanpa akun.
+Login melalui `/login` menggunakan akun Supabase dengan role `petugas` atau `admin`.
 Status parkir & Mode Wisuda di mode demo tersinkron antar-tab (buka peta publik di tab lain).
 
 ## Menghubungkan Supabase

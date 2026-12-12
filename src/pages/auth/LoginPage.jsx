@@ -5,7 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 
 export default function LoginPage() {
   const nav = useNavigate();
-  const { signIn, signInDemo } = useAuth();
+  const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -16,7 +16,6 @@ export default function LoginPage() {
     e.preventDefault(); setBusy(true); setError('');
     try { go(await signIn(email.trim(), password)); } catch (err) { setError(err.message); } finally { setBusy(false); }
   };
-  const demo = (role) => { signInDemo(role); go(role); };
 
   return (
     <div className="min-h-screen bg-white md:bg-slate-50 md:py-8">
@@ -40,12 +39,7 @@ export default function LoginPage() {
           </button>
         </form>
         <div className="mt-10 pt-5 border-t border-slate-200 text-center">
-          <p className="text-xs text-slate-500">Akses cepat untuk pengujian</p>
-          <div className="mt-2 flex justify-center gap-2">
-            <button onClick={() => demo('petugas')} className="text-sm font-semibold px-3 py-1.5 rounded-lg border border-green-700 text-green-800 hover:bg-green-50">Demo Petugas</button>
-            <button onClick={() => demo('admin')} className="text-sm font-semibold px-3 py-1.5 rounded-lg border border-green-700 text-green-800 hover:bg-green-50">Demo Admin</button>
-          </div>
-          <Link to="/" className="inline-block mt-5 text-sm text-slate-600 underline">Kembali ke peta publik</Link>
+          <Link to="/" className="inline-block text-sm text-slate-600 underline">Kembali ke peta publik</Link>
         </div>
       </div>
     </div>
